@@ -1,0 +1,181 @@
+<!-- <mat-toolbar class="navbar">
+  <div class="nav-brand" routerLink="/customer/dashboard">
+    <span class="logo">🍽️</span>
+    <span class="brand-name">FoodieHub</span>
+  </div>
+
+  <span class="spacer"></span>
+
+  <ng-container *ngIf="currentUser && !isAdmin">
+    <button mat-button routerLink="/customer/dashboard" routerLinkActive="active">
+      <mat-icon>home</mat-icon> Home
+    </button>
+    <button mat-button routerLink="/customer/offers" routerLinkActive="active">
+      <mat-icon>local_offer</mat-icon> Offers
+    </button>
+    <button mat-button routerLink="/customer/favorites" routerLinkActive="active">
+      <mat-icon>favorite</mat-icon> Favorites
+    </button>
+    <button mat-button routerLink="/customer/order-history" routerLinkActive="active">
+      <mat-icon>receipt_long</mat-icon> Orders
+    </button>
+    <button
+      mat-icon-button
+      routerLink="/customer/cart"
+      [matBadge]="cartCount > 0 ? cartCount : null"
+      matBadgeColor="warn"
+    >
+      <mat-icon>shopping_cart</mat-icon>
+    </button>
+  </ng-container>
+
+  <ng-container *ngIf="isAdmin">
+    <button matButton="elevated" routerLink="/admin/dashboard">Dashboard</button>
+    <button matButton="elevated" routerLink="/admin/manage-food">Food</button>
+    <button matButton="elevated" routerLink="/admin/manage-orders">Orders</button>
+    <button matButton="elevated" routerLink="/admin/manage-coupons">Coupons</button>
+    <button matButton="elevated" routerLink="/admin/reports">Reports</button>
+  </ng-container>
+
+  <button mat-icon-button [matMenuTriggerFor]="userMenu" *ngIf="currentUser">
+    <mat-icon>account_circle</mat-icon>
+  </button>
+  <mat-menu #userMenu>
+    <div class="user-info-menu">
+      <strong>{{ currentUser?.name }}</strong>
+      <small>{{ currentUser?.email }}</small>
+      <mat-chip color="primary" selected class="role-chip">{{ currentUser?.role }}</mat-chip>
+    </div>
+    <mat-divider></mat-divider>
+    <button mat-menu-item (click)="logout()"><mat-icon>logout</mat-icon> Logout</button>
+  </mat-menu>
+</mat-toolbar> -->
+
+<mat-toolbar class="navbar">
+  <!-- Logo -->
+  <div class="nav-brand" [routerLink]="isAdmin ? '/admin/dashboard' : '/customer/dashboard'">
+    <div class="logo-box">
+      <mat-icon>restaurant</mat-icon>
+    </div>
+
+    <div class="brand-content">
+      <span class="brand-name">FoodieHub</span>
+      <span class="brand-tagline">Fresh Food • Fast Delivery</span>
+    </div>
+  </div>
+
+  <span class="spacer"></span>
+
+
+  <!-- CUSTOMER NAVIGATION -->
+  <ng-container *ngIf="currentUser && !isAdmin">
+    <div
+      class="nav-menu"
+      cdkDropList
+      cdkDropListOrientation="horizontal"
+      (cdkDropListDropped)="drop($event)"
+    >
+      <a
+        *ngFor="let item of navItems"
+        cdkDrag
+        mat-button
+        [routerLink]="item.route"
+        routerLinkActive="active-link"
+      >
+        <mat-icon>{{ item.icon }}</mat-icon>
+        {{ item.title }}
+      </a>
+    </div>
+    <!-- <div class="nav-menu">
+      <a mat-button routerLink="/customer/dashboard" routerLinkActive="active-link">
+        <mat-icon>home</mat-icon>
+        Home
+      </a>
+
+      <a mat-button routerLink="/customer/offers" routerLinkActive="active-link">
+        <mat-icon>local_offer</mat-icon>
+        Offers
+      </a>
+
+      <a mat-button routerLink="/customer/favorites" routerLinkActive="active-link">
+        <mat-icon>favorite</mat-icon>
+        Favorites
+      </a>
+
+      <a mat-button routerLink="/customer/order-history" routerLinkActive="active-link">
+        <mat-icon>receipt_long</mat-icon>
+        Orders
+      </a>
+    </div> -->
+
+    <!-- CART -->
+
+    <button
+      mat-icon-button
+      class="cart-btn"
+      routerLink="/customer/cart"
+      [matBadge]="cartCount > 0 ? cartCount : null"
+      matBadgeColor="warn"
+    >
+      <mat-icon>shopping_cart</mat-icon>
+    </button>
+  </ng-container>
+
+  <!-- ADMIN NAVIGATION -->
+
+  <ng-container *ngIf="isAdmin">
+   <div
+  class="admin-menu"
+  cdkDropList
+  cdkDropListOrientation="horizontal"
+  (cdkDropListDropped)="dropAdmin($event)"
+>
+  <a
+    *ngFor="let item of adminNavItems"
+    cdkDrag
+    mat-button
+    [routerLink]="item.route"
+    routerLinkActive="active-link"
+  >
+    {{ item.title }}
+  </a>
+</div>
+  </ng-container>
+
+  <!-- PROFILE -->
+
+  <button *ngIf="currentUser" mat-icon-button [matMenuTriggerFor]="userMenu" class="profile-btn">
+    <div class="avatar">
+      {{ currentUser?.name?.charAt(0) | uppercase }}
+    </div>
+  </button>
+
+  <mat-menu #userMenu="matMenu">
+    <div class="menu-header">
+      <div class="avatar-large">
+        {{ currentUser?.name?.charAt(0) | uppercase }}
+      </div>
+
+      <div class="user-details">
+        <strong>{{ currentUser?.name }}</strong>
+        <small>{{ currentUser?.email }}</small>
+
+        <mat-chip color="primary">
+          {{ currentUser?.role }}
+        </mat-chip>
+      </div>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <button mat-menu-item>
+      <mat-icon>se ttings</mat-icon>
+      Settings
+    </button>
+
+    <button mat-menu-item (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      Logout
+    </button>
+  </mat-menu>
+</mat-toolbar>
