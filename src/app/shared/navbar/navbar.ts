@@ -11,7 +11,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { MatBadge } from '@angular/material/badge';
 import { MatToolbar } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
-import { CdkDragDrop, DragDropModule, moveItemInArray,  } from '@angular/cdk/drag-drop';
+import { CdkDragDrop, DragDropModule, moveItemInArray } from '@angular/cdk/drag-drop';
 
 @Component({
   selector: 'app-navbar',
