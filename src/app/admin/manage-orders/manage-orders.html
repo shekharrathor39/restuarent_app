@@ -1,0 +1,99 @@
+<div class="manage-orders-page">
+  <div class="page-header">
+    <h1>📋 Manage Orders</h1>
+    <div class="new-badge" *ngIf="newOrderCount > 0">
+      🔔 {{ newOrderCount }} new order{{ newOrderCount > 1 ? 's' : '' }}
+    </div>
+  </div>
+
+  <!-- Status Filter Tabs -->
+  <div class="status-tabs">
+    <button
+      *ngFor="let s of statusOptions"
+      [class.active]="selectedStatus === s.value"
+      (click)="selectedStatus = s.value; filter()"
+    >
+      {{ s.label }}
+      <span class="tab-count">
+        {{ getStatusCount(s.value) }}
+      </span>
+    </button>
+  </div>
+
+  <!-- Orders List -->
+  <div class="orders-list">
+    <div class="empty-state" *ngIf="filteredOrders.length === 0">
+      No orders found for this status.
+    </div>
+
+    <div class="order-card" *ngFor="let order of filteredOrders">
+      <div class="order-header" (click)="toggleExpand(order.id)">
+        <div class="order-meta">
+          <div class="order-id">{{ order.id }}</div>
+          <div class="order-time">{{ order.createdAt | date: 'short' }}</div>
+        </div>
+        <div class="order-center">
+          <span class="item-count">{{ order.items.length }} item(s)</span>
+          <span class="order-total">₹{{ order.total }}</span>
+        </div>
+        <div class="order-right">
+          <span class="status-pill" [style.background]="statusColors[order.status]">
+            {{ order.status | titlecase }}
+          </span>
+          <mat-icon class="expand-icon" [class.rotated]="expandedOrderId === order.id">
+            expand_more
+          </mat-icon>
+        </div>
+      </div>
+
+      <!-- Expanded Details -->
+      <div class="order-details" *ngIf="expandedOrderId === order.id">
+        <div class="details-grid">
+          <div class="items-list">
+            <h4>Items Ordered</h4>
+            <div class="order-item" *ngFor="let item of order.items">
+              <img
+                [src]="item.food.image"
+                [alt]="item.food.name"
+                onerror="this.src = 'https://via.placeholder.com/44?text=F'"
+                alt=""
+              />
+              <span class="item-name">{{ item.food.name }}</span>
+              <span class="item-qty">× {{ item.quantity }}</span>
+              <span class="item-price">₹{{ item.food.price * item.quantity }}</span>
+            </div>
+          </div>
+          <div class="delivery-info">
+            <h4>Delivery Address</h4>
+            <p>
+              {{ order.address.label }}: {{ order.address.street }},<br />
+              {{ order.address.city }} - {{ order.address.pincode }}
+            </p>
+            <h4>Payment</h4>
+            <p>{{ order.paymentMethod | uppercase }}</p>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-row" *ngIf="order.status !== 'delivered' && order.status !== 'rejected'">
+          <button
+            mat-raised-button
+            color="primary"
+            (click)="advanceStatus(order)"
+            *ngIf="nextStatusLabels[order.status]"
+          >
+            {{ nextStatusLabels[order.status] }}
+          </button>
+          <button
+            mat-stroked-button
+            color="warn"
+            (click)="rejectOrder(order)"
+            *ngIf="order.status === 'placed'"
+          >
+            ✕ Reject Order
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

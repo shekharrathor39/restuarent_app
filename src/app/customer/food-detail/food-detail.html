@@ -1,0 +1,82 @@
+<div class="food-detail-page" *ngIf="food && !loading">
+<button mat-button class="back-btn" routerLink="/customer/food">
+  <mat-icon>arrow_back</mat-icon>
+  Back to Menu
+</button>
+  <div class="detail-grid">
+    <div class="image-col">
+      <img
+        [src]="food.image"
+        [alt]="food.name"
+        alt="abc"
+        onerror="this.src = 'https://via.placeholder.com/500x400?text=Food'"
+      />
+      <button mat-fab class="fav-fab" [color]="isFav ? 'warn' : 'basic'" (click)="toggleFavorite()">
+        <mat-icon>{{ isFav ? 'favorite' : 'favorite_border' }}</mat-icon>
+      </button>
+    </div>
+
+    <div class="info-col">
+      <div class="food-tags">
+        <mat-chip color="primary" selected>{{ food.category }}</mat-chip>
+        <mat-chip>{{ food.cuisine }}</mat-chip>
+      </div>
+      <h1>{{ food.name }}</h1>
+      <p class="description">{{ food.description }}</p>
+
+      <div class="meta-row">
+        <div class="meta-item">⭐ {{ food.rating | number: '1.1-1' }}/5</div>
+        <div class="meta-item">⏱ {{ food.prepTime }} min</div>
+        <div class="meta-item price">₹{{ food.price }}</div>
+      </div>
+
+      <div class="ingredients">
+        <h3>Ingredients</h3>
+        <div class="ing-chips">
+          <mat-chip *ngFor="let ing of food.ingredients.slice(0, 10)">{{ ing }}</mat-chip>
+        </div>
+      </div>
+
+      <div class="qty-add">
+        <div class="qty-control">
+          <button mat-icon-button (click)="decreaseQuantity()">
+            <mat-icon>remove</mat-icon>
+          </button>
+
+          <span>{{ quantity }}</span>
+
+          <button mat-icon-button (click)="increaseQuantity()">
+            <mat-icon>add</mat-icon>
+          </button>
+        </div>
+
+        <button mat-raised-button color="primary" class="add-cart-btn" (click)="addToCart()">
+          <mat-icon>shopping_cart</mat-icon>
+          Add to Cart — ₹{{ food.price * quantity }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Review Section -->
+  <div class="review-section">
+    <h2>Rate & Review</h2>
+    <div class="star-rating">
+      <mat-icon
+        *ngFor="let s of stars"
+        class="star"
+        [class.filled]="s <= userRating"
+        (click)="userRating = s"
+        >star</mat-icon
+      >
+    </div>
+    <textarea placeholder="Write your review..." [(ngModel)]="reviewText" rows="3"></textarea>
+    <button mat-raised-button color="primary" (click)="submitReview()" [disabled]="!userRating">
+      Submit Review
+    </button>
+  </div>
+</div>
+
+<div class="loading-center" *ngIf="loading">
+  <mat-spinner diameter="48"></mat-spinner>
+</div>

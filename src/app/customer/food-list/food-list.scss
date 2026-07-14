@@ -1,0 +1,34 @@
+.food-list-page {
+  max-width: 1200px; margin: 0 auto; padding: 1.5rem 1rem 3rem;
+
+  .filters-bar {
+    display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem; flex-wrap: wrap;
+    .search-wrap {
+      flex: 1; display: flex; align-items: center; gap: 0.5rem;
+      background: white; border: 1.5px solid #e0e0e0; border-radius: 10px; padding: 0.5rem 1rem;
+      min-width: 220px;
+      input { border: none; outline: none; flex: 1; font-size: 1rem; }
+      mat-icon { color: #aaa; }
+    }
+    .sort-select { width: 200px; }
+  }
+
+  .category-tabs {
+    display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.5rem 0 1rem; flex-wrap: wrap;
+    button {
+      border: 1.5px solid #e0e0e0; background: white; border-radius: 20px;
+      padding: 0.4rem 1rem; cursor: pointer; font-size: 0.85rem; white-space: nowrap;
+      transition: all 0.15s;
+      &.active { background: #ff6b35; color: white; border-color: #ff6b35; }
+      &:hover:not(.active) { border-color: #ff6b35; color: #ff6b35; }
+    }
+  }
+
+  .results-info { color: #888; font-size: 0.9rem; margin-bottom: 1rem; }
+
+  .food-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; }
+
+  .empty-state { text-align: center; padding: 4rem; span { font-size: 3rem; } p { color: #888; margin-top: 1rem; } }
+
+  .loading-center { display: flex; justify-content: center; padding: 4rem; }
+}

@@ -1,0 +1,71 @@
+<div class="stats-row">
+
+  <div class="stat-card">
+    <h2>{{ coupons.length }}</h2>
+    <p>Total Coupons</p>
+  </div>
+
+  <div class="stat-card">
+    <h2>{{ coupons.filter(c => c.active).length }}</h2>
+    <p>Active Coupons</p>
+  </div>
+
+  <div class="stat-card">
+    <h2>
+      {{ coupons.reduce((a,b)=>a+b.usageCount,0) }}
+    </h2>
+    <p>Total Usage</p>
+  </div>
+
+</div>
+
+
+<div class="coupon-page">
+  <div class="page-header">
+    <h1>🎟 Manage Coupons</h1>
+  </div>
+
+  <!-- Create Coupon -->
+  <div class="create-card">
+    <h3>Create New Coupon</h3>
+
+    <div class="form-grid">
+      <input type="text" placeholder="Coupon Code" [(ngModel)]="couponCode" />
+
+      <input type="number" placeholder="Discount %" [(ngModel)]="discount" />
+
+      <input type="date" [(ngModel)]="expiry" />
+      <button (click)="createCoupon()">Create Coupon</button>
+    </div>
+  </div>
+
+  <!-- Coupon List -->
+
+  <div class="coupon-grid">
+    <div class="coupon-card" *ngFor="let coupon of coupons">
+      <div class="coupon-top">
+        <h2>{{ coupon.code }}</h2>
+
+        <span class="status" [class.active]="coupon.active" [class.inactive]="!coupon.active">
+          {{ coupon.active ? 'Active' : 'Inactive' }}
+        </span>
+      </div>
+
+      <div class="coupon-info">
+        <p>🔥 Discount: {{ coupon.discount }}%</p>
+
+        <p>📅 Expiry: {{ coupon.expiry }}</p>
+
+        <p>🛒 Used: {{ coupon.usageCount }} times</p>
+      </div>
+
+      <div class="coupon-actions">
+        <button class="toggle-btn" (click)="toggleCoupon(coupon)">
+          {{ coupon.active ? 'Disable' : 'Enable' }}
+        </button>
+
+        <button class="delete-btn" (click)="deleteCoupon(coupon.id)">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>

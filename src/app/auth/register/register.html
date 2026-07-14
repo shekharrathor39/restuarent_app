@@ -1,0 +1,77 @@
+<div class="auth-wrapper">
+  <div class="auth-left">
+    <div class="brand">
+      <span class="logo">🍽️</span>
+      <h1>FoodieHub</h1>
+      <p>Join thousands of food lovers</p>
+    </div>
+  </div>
+
+  <div class="auth-right">
+    <mat-card class="auth-card">
+      <mat-card-header>
+        <mat-card-title>Create Account</mat-card-title>
+        <mat-card-subtitle>It's free and always will be</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Full Name</mat-label>
+            <input matInput formControlName="name" aria-label="a" />  <!-- ✅ removed <label> -->
+            <mat-icon matPrefix>person</mat-icon>
+            <mat-error *ngIf="form.get('name')?.hasError('required')">Name is required</mat-error>
+            <mat-error *ngIf="form.get('name')?.hasError('minlength')">Min 2 characters</mat-error>
+          </mat-form-field>              <!-- ✅ properly closed -->
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email" type="email" aria-label="a" />
+            <mat-icon matPrefix>email</mat-icon>
+            <mat-error *ngIf="form.get('email')?.hasError('required')">Email is required</mat-error>
+            <mat-error *ngIf="form.get('email')?.hasError('email')">Invalid email</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Phone Number</mat-label>
+            <input matInput formControlName="phone" aria-label="a" />
+            <mat-icon matPrefix>phone</mat-icon>
+            <mat-error *ngIf="form.get('phone')?.hasError('required')">Phone is required</mat-error>
+            <mat-error *ngIf="form.get('phone')?.hasError('pattern')">Enter valid 10-digit number</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Password</mat-label>
+            <input matInput formControlName="password" [type]="hidePassword ? 'password' : 'text'" autocomplete="new-password" aria-label="a"/>
+            <mat-icon matPrefix>lock</mat-icon>
+            <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
+              <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+            <mat-error *ngIf="form.get('password')?.hasError('required')">Password is required</mat-error>
+            <mat-error *ngIf="form.get('password')?.hasError('minlength')">Min 6 characters</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Confirm Password</mat-label>
+            <input matInput formControlName="confirmPassword" [type]="hidePassword ? 'password' : 'text'" autocomplete="new-password" aria-label="a" />
+            <mat-icon matPrefix>lock_outline</mat-icon>
+            <mat-error *ngIf="form.hasError('mismatch')">Passwords do not match</mat-error>
+          </mat-form-field>
+
+          <button mat-raised-button color="primary" class="full-width" type="submit" [disabled]="loading">
+            <mat-spinner diameter="20" *ngIf="loading"></mat-spinner>
+            <span *ngIf="!loading">Create Account</span>
+          </button>
+
+        </form>   <!-- ✅ properly closed -->
+
+        <p class="switch-auth">
+          Already have an account?
+          <a routerLink="/auth/login">Sign In</a>
+        </p>
+
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

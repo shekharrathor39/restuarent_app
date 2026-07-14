@@ -1,0 +1,47 @@
+<div class="history-page">
+  <h1 class="page-title">📋 Order History</h1>
+
+  <div class="empty-state" *ngIf="orders.length === 0">
+    <span>📋</span>
+    <p>No orders yet. Start ordering!</p>
+    <button mat-raised-button color="primary" routerLink="/customer/food">Browse Menu</button>
+  </div>
+
+  <div class="orders-list">
+    <div class="order-card" *ngFor="let order of orders">
+      <div class="order-header">
+        <div>
+          <div class="order-id">{{ order.id }}</div>
+          <div class="order-date">{{ order.createdAt | date: 'medium' }}</div>
+        </div>
+        <div class="status-badge" [style.background]="statusColors[order.status]">
+          {{ statusLabels[order.status] }}
+        </div>
+      </div>
+
+      <div class="order-items-preview">
+        <span *ngFor="let item of order.items; let last = last">
+          {{ item.food.name }} ×{{ item.quantity }}{{ last ? '' : ', ' }}
+        </span>
+      </div>
+
+      <div class="order-footer">
+        <div class="order-total">
+          <span>Total: </span><strong>₹{{ order.total }}</strong>
+          <span class="payment-badge">{{ order.paymentMethod | uppercase }}</span>
+        </div>
+        <div class="order-actions">
+          <button
+            mat-stroked-button
+            color="primary"
+            (click)="track(order.id)"
+            *ngIf="order.status !== 'delivered' && order.status !== 'rejected'"
+          >
+            Track Order
+          </button>
+          <button mat-stroked-button (click)="reorder(order)">Reorder</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

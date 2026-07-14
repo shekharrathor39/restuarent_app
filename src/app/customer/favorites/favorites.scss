@@ -1,0 +1,32 @@
+.favorites-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+.page-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+.empty-state {
+  text-align: center;
+  padding: 4rem;
+  span {
+    font-size: 3rem;
+    display: block;
+  }
+  p {
+    color: #888;
+    margin: 1rem 0 1.5rem;
+  }
+}
+.loading-center {
+  display: flex;
+  justify-content: center;
+  padding: 3rem;
+}

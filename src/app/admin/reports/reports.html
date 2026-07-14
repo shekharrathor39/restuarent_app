@@ -1,0 +1,122 @@
+<div class="reports-page">
+  <h1>📊 Reports</h1>
+
+  <mat-tab-group [(selectedIndex)]="activeTab" color="primary">
+    <!-- Sales Report -->
+    <mat-tab label="📈 Sales Report">
+      <div class="tab-content">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-icon">💰</div>
+            <div class="kpi-value">₹{{ totalRevenue }}</div>
+            <div class="kpi-label">Total Revenue</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon">📦</div>
+            <div class="kpi-value">{{ totalOrders }}</div>
+            <div class="kpi-label">Total Orders</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon">✅</div>
+            <div class="kpi-value">{{ deliveredOrders }}</div>
+            <div class="kpi-label">Delivered</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon">🧾</div>
+            <div class="kpi-value">₹{{ avgOrderValue }}</div>
+            <div class="kpi-label">Avg. Order Value</div>
+          </div>
+        </div>
+
+        <!-- Monthly Chart -->
+        <div class="chart-section">
+          <h2>Monthly Revenue ({{ monthlySales[0]?.month }} - {{ monthlySales[11]?.month }})</h2>
+          <div class="bar-chart">
+            <div class="bar-group" *ngFor="let m of monthlySales">
+              <div class="bar-wrap">
+                <div
+                  class="bar"
+                  [style.height.%]="(m.revenue / barMaxRevenue) * 100"
+                  [matTooltip]="'₹' + m.revenue + ' · ' + m.orders + ' orders'"
+                ></div>
+              </div>
+              <div class="bar-label">{{ m.month }}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top Items -->
+        <div class="top-items-section">
+          <h2>Top Selling Items</h2>
+          <div class="no-data" *ngIf="topItems.length === 0">No delivered orders yet.</div>
+          <table class="data-table" *ngIf="topItems.length > 0">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Item</th>
+                <th>Qty Sold</th>
+                <th>Revenue</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of topItems; let i = index">
+                <td>{{ i + 1 }}</td>
+                <td>{{ item.name }}</td>
+                <td>{{ item.count }}</td>
+                <td class="revenue-cell">₹{{ item.revenue }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </mat-tab>
+
+    <!-- Order Report -->
+    <mat-tab label="📋 Order Report">
+      <div class="tab-content">
+        <h2>Orders by Status</h2>
+        <div class="no-data" *ngIf="ordersByStatus.length === 0">No orders placed yet.</div>
+        <div class="status-breakdown" *ngIf="ordersByStatus.length > 0">
+          <div class="status-row" *ngFor="let s of ordersByStatus">
+            <div class="status-label">
+              <span class="dot" [style.background]="s.color"></span>
+              {{ s.status | titlecase }}
+            </div>
+            <div class="progress-bar-wrap">
+              <div
+                class="progress-bar"
+                [style.width.%]="(s.count / totalOrders) * 100"
+                [style.background]="s.color"
+              ></div>
+            </div>
+            <div class="status-count">{{ s.count }}</div>
+          </div>
+        </div>
+      </div>
+    </mat-tab>
+
+    <!-- Customer Report -->
+    <mat-tab label="👥 Customer Report">
+      <div class="tab-content">
+        <h2>Customer Summary</h2>
+        <div class="no-data" *ngIf="customerData.length === 0">No customer data yet.</div>
+        <table class="data-table" *ngIf="customerData.length > 0">
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Total Orders</th>
+              <th>Total Spent</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let c of customerData">
+              <td>{{ c.name }}</td>
+              <td>{{ c.orders }}</td>
+              <td class="revenue-cell">₹{{ c.spent }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>

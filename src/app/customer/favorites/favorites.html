@@ -1,0 +1,21 @@
+<div class="favorites-page">
+  <h1 class="page-title">❤️ Your Favorites</h1>
+
+  <div class="food-grid" *ngIf="foods.length > 0 && !loading">
+    <app-food-card *ngFor="let food of foods" [food]="food"></app-food-card>
+  </div>
+
+  <div class="empty-state" *ngIf="foods.length === 0 && !loading">
+    <span class="empty-icon">💔</span>
+    <h3>No favorites yet</h3>
+    <p>Tap the ❤️ on any food item to save it here!</p>
+    <button mat-raised-button color="primary" routerLink="/customer/food">
+      <mat-icon>restaurant_menu</mat-icon> Browse Menu
+    </button>
+  </div>
+
+  <div class="loading-center" *ngIf="loading">
+    <mat-spinner diameter="48"></mat-spinner>
+    <p>Loading your favorites...</p>
+  </div>
+</div>

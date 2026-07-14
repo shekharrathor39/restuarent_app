@@ -1,0 +1,39 @@
+<mat-card class="food-card" (click)="viewDetails()">
+  <div class="card-image-wrapper">
+    <img
+  [src]="food.image"
+  [alt]="food.name"
+  [title]="food.name"
+  class="food-image"
+  loading="lazy"
+  (error)="onImageError($event)" alt="">
+    <button mat-icon-button class="fav-btn" (click)="toggleFavorite($event)"
+            [class.favorited]="foodService.isFavorite(food.id)">
+      <mat-icon>{{ foodService.isFavorite(food.id) ? 'favorite' : 'favorite_border' }}</mat-icon>
+    </button>
+    <div class="category-chip">{{ food.category }}</div>
+  </div>
+
+  <mat-card-content class="card-content">
+    <div class="food-name">{{ food.name }}</div>
+    <div class="cuisine">{{ food.cuisine }}</div>
+
+    <div class="rating-row">
+      <span class="stars">
+        <mat-icon *ngFor="let s of stars; let i = index" class="star"
+          [class.filled]="i < food.rating">star</mat-icon>
+      </span>
+      <span class="rating-num">{{ food.rating | number:'1.1-1' }}</span>
+    </div>
+
+    <div class="card-footer">
+      <div class="price">₹{{ food.price }}</div>
+      <div class="prep-time">⏱ {{ food.prepTime }} min</div>
+    </div>
+
+    <button mat-raised-button color="primary" class="add-btn"
+            (click)="addToCart($event)" *ngIf="showActions">
+      <mat-icon>add_shopping_cart</mat-icon> Add to Cart
+    </button>
+  </mat-card-content>
+</mat-card>

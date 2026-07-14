@@ -1,0 +1,53 @@
+<div class="food-list-page">
+  <div class="filters-bar">
+    <div class="search-wrap">
+      <mat-icon>search</mat-icon>
+      <input
+        type="text"
+        placeholder="Search food..."
+        [(ngModel)]="searchQuery"
+        (input)="applyFilters()"
+      />
+    </div>
+    <mat-select [(ngModel)]="sortBy" (selectionChange)="applyFilters()" class="sort-select">
+      <mat-option value="default">Sort: Default</mat-option>
+      <mat-option value="price-asc">Price: Low to High</mat-option>
+      <mat-option value="price-desc">Price: High to Low</mat-option>
+      <mat-option value="rating">Top Rated</mat-option>
+    </mat-select>
+  </div>
+
+  <div class="category-tabs">
+    <button
+      *ngFor="let cat of categories"
+      [class.active]="selectedCategory === cat"
+      (click)="selectCategory(cat)"
+    >
+      {{ cat }}
+    </button>
+  </div>
+
+  <div class="results-info" *ngIf="!loading">
+    Showing <strong>{{ filtered.length }}</strong> items
+    <span *ngIf="selectedCategory !== 'All'">
+      in <strong>{{ selectedCategory }}</strong></span
+    >
+    <span *ngIf="searchQuery">
+      for "<strong>{{ searchQuery }}</strong
+      >"</span
+    >
+  </div>
+
+  <div class="food-grid" *ngIf="!loading">
+    <app-food-card *ngFor="let food of filtered" [food]="food"></app-food-card>
+  </div>
+
+  <div class="empty-state" *ngIf="!loading && filtered.length === 0">
+    <span>😕</span>
+    <p>No food found. Try a different search.</p>
+  </div>
+
+  <div class="loading-center" *ngIf="loading">
+    <mat-spinner diameter="48"></mat-spinner>
+  </div>
+</div>

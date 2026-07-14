@@ -1,0 +1,59 @@
+<div class="dashboard">
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Hey {{ userName }}! 👋</h1>
+      <p>What are you craving today?</p>
+      <div class="search-bar">
+        <input type="text" placeholder="Search for food, cuisine..."
+               (keyup.enter)="search()">
+        <button mat-raised-button color="primary" (click)="search()">
+          <mat-icon>search</mat-icon> Search
+        </button>
+      </div>
+    </div>
+    <div class="hero-image">🍕🌮🍜🍣</div>
+  </section>
+
+  <!-- Offers Banner -->
+  <section class="offers-strip">
+    <div class="offer-chip" routerLink="/customer/offers">
+      🔥 <strong>WELCOME20</strong> — 20% off your first order!
+    </div>
+    <div class="offer-chip" routerLink="/customer/offers">
+      💥 <strong>FLAT50</strong> — ₹50 off on orders above ₹300
+    </div>
+    <div class="offer-chip" routerLink="/customer/offers">
+      🎁 <strong>BIGSAVE</strong> — ₹100 off on orders above ₹500
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="section">
+    <h2 class="section-title">Browse by Category</h2>
+    <div class="category-grid">
+      <div class="category-card" *ngFor="let cat of categories" (click)="browseCategory(cat)">
+        <div class="cat-icon">🍽️</div>
+        <span>{{ cat }}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Foods -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">Featured Items</h2>
+      <button matButton="elevated" color="primary" (click)="browsAll()">View All →</button>
+    </div>
+
+    <div class="food-grid" *ngIf="!loading">
+      <app-food-card *ngFor="let food of featuredFoods" [food]="food"></app-food-card>
+    </div>
+
+    <div class="loading-state" *ngIf="loading">
+      <mat-spinner diameter="48"></mat-spinner>
+      <p>Loading delicious food...</p>
+    </div>
+  </section>
+</div>

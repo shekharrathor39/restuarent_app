@@ -1,0 +1,152 @@
+<div class="manage-food-page">
+  <div class="page-header">
+    <h1>🍕 Manage Food</h1>
+    <button mat-raised-button color="primary" (click)="openAddForm()">
+      <mat-icon>add</mat-icon> Add New Food
+    </button>
+  </div>
+
+  <!-- Add/Edit Form -->
+  <div class="form-panel" *ngIf="showForm">
+    <h2>{{ editingFood ? 'Edit Food' : 'Add New Food' }}</h2>
+    <form [formGroup]="foodForm" (ngSubmit)="saveFood()">
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="half">
+          <mat-label>Food Name</mat-label>
+
+          <input matInput formControlName="name" aria-label="abc" />
+          <mat-error>Name is required</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="half">
+          <mat-label>Cuisine</mat-label>
+          <input matInput formControlName="cuisine" aria-label="abc" />
+        </mat-form-field>
+      </div>
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="half">
+          <mat-label>Category</mat-label>
+          <mat-select formControlName="category">
+            <mat-option value="Breakfast">Breakfast</mat-option>
+            <mat-option value="Lunch">Lunch</mat-option>
+            <mat-option value="Dinner">Dinner</mat-option>
+            <mat-option value="Snack">Snack</mat-option>
+            <mat-option value="Dessert">Dessert</mat-option>
+            <mat-option value="Beverage">Beverage</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="quarter">
+          <mat-label>Price (₹)</mat-label>
+          <input matInput type="number" formControlName="price" aria-label="abc" />
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="quarter">
+          <mat-label>Prep Time (min)</mat-label>
+          <input matInput type="number" formControlName="prepTime" aria-label="abc" />
+        </mat-form-field>
+      </div>
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Description</mat-label>
+        <textarea matInput formControlName="description" rows="2" aria-label="abc"></textarea>>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Image URL</mat-label>
+        <input matInput formControlName="image" aria-label="abc" />
+      </mat-form-field>
+
+      <div class="form-actions">
+        <button mat-raised-button color="primary" type="submit" [disabled]="foodForm.invalid">
+          {{ editingFood ? 'Update Food' : 'Add Food' }}
+        </button>
+        <button mat-button type="button" (click)="showForm = false">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Search -->
+  <div class="search-bar">
+    <mat-icon>search</mat-icon>
+    <input
+      type="text"
+      placeholder="Search food items..."
+      [(ngModel)]="searchQuery"
+      (input)="applySearch()"
+    />
+    <span class="count">{{ filtered.length }} items</span>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading-center" *ngIf="loading"><mat-spinner diameter="48"></mat-spinner></div>
+
+  <!-- Food Table -->
+  <div class="table-wrap" *ngIf="!loading">
+    <table mat-table [dataSource]="filtered" class="food-table">
+      <ng-container matColumnDef="image">
+        <th mat-header-cell *matHeaderCellDef>Image</th>
+        <td mat-cell *matCellDef="let food">
+          <img
+            [src]="food.image"
+            [alt]="food.name"
+            class="thumb"
+            onerror="this.src = 'https://via.placeholder.com/50?text=F'"
+            alt=""
+          />
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef>Name</th>
+        <td mat-cell *matCellDef="let food">
+          <strong>{{ food.name }}</strong>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="cuisine">
+        <th mat-header-cell *matHeaderCellDef>Cuisine</th>
+        <td mat-cell *matCellDef="let food">{{ food.cuisine }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="category">
+        <th mat-header-cell *matHeaderCellDef>Category</th>
+        <td mat-cell *matCellDef="let food">
+          <span class="cat-badge">{{ food.category }}</span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="price">
+        <th mat-header-cell *matHeaderCellDef>Price</th>
+        <td mat-cell *matCellDef="let food" class="price-cell">₹{{ food.price }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="rating">
+        <th mat-header-cell *matHeaderCellDef>Rating</th>
+        <td mat-cell *matCellDef="let food">⭐ {{ food.rating | number: '1.1-1' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="available">
+        <th mat-header-cell *matHeaderCellDef>Available</th>
+        <td mat-cell *matCellDef="let food">
+          <mat-slide-toggle
+            [checked]="food.isAvailable"
+            (change)="toggleAvailability(food)"
+            color="primary"
+          >
+          </mat-slide-toggle>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let food">
+          <button mat-icon-button color="primary" (click)="openEditForm(food)" matTooltip="Edit">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" (click)="deleteFood(food)" matTooltip="Delete">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+  </div>
+</div>

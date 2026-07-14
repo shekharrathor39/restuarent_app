@@ -1,0 +1,60 @@
+<div class="tracking-page" *ngIf="order">
+  <div class="order-placed-banner">
+    <span>🎉</span>
+    <div>
+      <h1>Order Placed Successfully!</h1>
+      <p>Order ID: <strong>{{ order.id }}</strong></p>
+    </div>
+  </div>
+
+  <!-- Progress Steps -->
+  <div class="tracking-card">
+    <h2>Live Tracking</h2>
+    <div class="steps" *ngIf="order.status !== 'rejected'">
+      <div class="step" *ngFor="let step of steps; let i = index"
+           [class.complete]="isComplete(step.status)"
+           [class.active]="order.status === step.status">
+        <div class="step-icon">{{ step.icon }}</div>
+        <div class="step-label">{{ step.label }}</div>
+        <div class="step-line" *ngIf="i < steps.length - 1"></div>
+      </div>
+    </div>
+    <div class="rejected-banner" *ngIf="order.status === 'rejected'">
+      ❌ Your order was rejected. Please contact support.
+    </div>
+
+    <div class="eta" *ngIf="order.status !== 'delivered' && order.status !== 'rejected'">
+      <mat-spinner diameter="20"></mat-spinner>
+      <span>Updating in real time...</span>
+    </div>
+  </div>
+
+  <!-- Order Details -->
+  <div class="order-details-card">
+    <h2>Order Details</h2>
+    <div class="detail-grid">
+      <div class="detail-section">
+        <h3>Items</h3>
+        <div class="order-item" *ngFor="let item of order.items">
+          <img [src]="item.food.image" [alt]="item.food.name"
+               onerror="this.src='https://via.placeholder.com/50?text=F'" alt="">
+          <span>{{ item.food.name }} × {{ item.quantity }}</span>
+          <span class="item-price">₹{{ item.food.price * item.quantity }}</span>
+        </div>
+      </div>
+      <div class="detail-section">
+        <h3>Delivery Address</h3>
+        <p>{{ order.address.label }}: {{ order.address.street }}, {{ order.address.city }} - {{ order.address.pincode }}</p>
+        <h3>Payment</h3>
+        <p>{{ order.paymentMethod | uppercase }}</p>
+        <h3>Total Paid</h3>
+        <p class="total-amount">₹{{ order.total }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="action-btns">
+    <button mat-raised-button color="primary" routerLink="/customer/food">Order Again</button>
+    <button mat-stroked-button (click)="viewHistory()">View All Orders</button>
+  </div>
+</div>
